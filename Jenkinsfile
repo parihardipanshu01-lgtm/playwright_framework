@@ -4,7 +4,8 @@ pipeline {
 
     environment {
         BASE_URL = 'https://www.demoblaze.com/'
-        CI = 'true'
+          TEST_USERNAME = credentials('TEST_USERNAME')
+    TEST_PASSWORD = credentials('TEST_PASSWORD')
     }
 
     stages {
