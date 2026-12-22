@@ -5,7 +5,7 @@ pipeline {
     environment {
         BASE_URL = 'https://www.demoblaze.com/'
         TEST_USERNAME = 'parihar.dipanshu01@gmail.com'
-        TEST_PASSWORD = credentials('playwright-test-password')
+        TEST_PASSWORD = credentials('TEST_PASSWORD')
     }
 
     stages {
