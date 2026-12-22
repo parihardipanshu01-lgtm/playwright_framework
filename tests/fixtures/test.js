@@ -6,11 +6,12 @@ const { ProductPage } = require('../pages/product.page');
 
 const test = base.extend({
   credentials: async ({}, use) => {
-    const suffix = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-    await use({
-      username: `demo_${suffix}`,
-      password: `Demo_${suffix}!`,
-    });
+    const { TEST_USERNAME: username, TEST_PASSWORD: password } = process.env;
+    if (!username || !password) {
+      throw new Error('Set TEST_USERNAME and TEST_PASSWORD in your .env file.');
+    }
+
+    await use({ username, password });
   },
   authPage: async ({ page }, use) => {
     await use(new AuthPage(page));

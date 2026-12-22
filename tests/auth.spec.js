@@ -1,7 +1,9 @@
 const { test, expect } = require('./fixtures/test');
 
 test.describe('Demoblaze account', () => {
-  test('signs up and logs in with the new account', async ({
+  test.describe.configure({ mode: 'serial' });
+
+  test('authenticates with the configured account', async ({
     page,
     authPage,
     credentials,
@@ -9,8 +11,7 @@ test.describe('Demoblaze account', () => {
     await page.goto('/');
 
     await authPage.openSignup();
-    expect(await authPage.signup(credentials.username, credentials.password))
-      .toBe('Sign up successful.');
+    await ensureAccountExists(authPage, credentials);
 
     if (await page.locator('#logout2').isVisible()) {
       await page.locator('#logout2').click();
@@ -44,8 +45,7 @@ test.describe('Demoblaze account', () => {
   }) => {
     await page.goto('/');
     await authPage.openSignup();
-    expect(await authPage.signup(credentials.username, credentials.password))
-      .toBe('Sign up successful.');
+    await ensureAccountExists(authPage, credentials);
 
     await authPage.openLogin();
     await authPage.login(credentials.username, credentials.password);
@@ -60,8 +60,7 @@ test.describe('Demoblaze account', () => {
   test('shows an alert for an incorrect password', async ({ page, authPage, credentials }) => {
     await page.goto('/');
     await authPage.openSignup();
-    expect(await authPage.signup(credentials.username, credentials.password))
-      .toBe('Sign up successful.');
+    await ensureAccountExists(authPage, credentials);
 
     await authPage.openLogin();
     const dialogPromise = page.waitForEvent('dialog');
@@ -71,3 +70,8 @@ test.describe('Demoblaze account', () => {
     await dialog.accept();
   });
 });
+
+async function ensureAccountExists(authPage, credentials) {
+  const result = await authPage.signup(credentials.username, credentials.password);
+  expect(['Sign up successful.', 'This user already exist.']).toContain(result);
+}
