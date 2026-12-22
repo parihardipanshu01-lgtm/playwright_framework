@@ -8,7 +8,7 @@ const test = base.extend({
   credentials: async ({}, use) => {
     const { TEST_USERNAME: username, TEST_PASSWORD: password } = process.env;
     if (!username || !password) {
-      throw new Error('Set TEST_USERNAME and TEST_PASSWORD in your .env file.');
+      throw new Error('Set TEST_USERNAME and TEST_PASSWORD in .env or Jenkins credentials.');
     }
 
     await use({ username, password });

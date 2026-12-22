@@ -37,19 +37,25 @@ $env:BASE_URL = "https://www.demoblaze.com/"
 npm run test:chromium
 ```
 
-You can also copy `.env.example` to `.env` and set `BASE_URL` there. The local `.env` file is git-ignored.
+Copy `.env.example` to `.env` and set `BASE_URL`, `TEST_USERNAME`, and `TEST_PASSWORD` for local runs. The local `.env` file is git-ignored. Environment variables already supplied by Jenkins take precedence over values in `.env`.
+
+## Jenkins
+
+Run this pipeline on a Windows agent with Node.js 20 or newer. Add two **Secret text** credentials in Jenkins with IDs `TEST_USERNAME` and `TEST_PASSWORD`; the pipeline binds them only while running the tests. Do not put credentials in the `Jenkinsfile`.
+
+The pipeline installs dependencies and Playwright browsers, runs all configured browser projects, then publishes and archives the Playwright report and test results. It sets `CI=true` to enable the CI worker and retry settings in `playwright.config.js`. The Jenkins HTML Publisher and Credentials Binding plugins must be installed.
 
 ## Coverage
 
-- Unique-account signup followed by login, plus an invalid-login alert
+- Signup or reuse of the configured account followed by login, plus invalid-login alerts
 - Product category filtering and product detail information
 - Add-to-cart, cart contents and total, and order checkout
 
 ## Structure
 
 - `playwright.config.js` — browser projects, base URL, retries, and reports
-- `tests/fixtures/test.js` — shared page-object and unique-credential fixtures
+- `tests/fixtures/test.js` — shared page-object and environment-based credential fixtures
 - `tests/pages/` — page objects for account, catalog, product, and cart flows
 - `tests/*.spec.js` — end-to-end specifications
 
-Signup creates a new account on the shared public demo site each time. Credentials are generated per test and are not saved to disk.
+The authentication tests use the configured account. They accept an already-existing account so the same credentials can be reused across local and Jenkins runs.

@@ -4,8 +4,7 @@ pipeline {
 
     environment {
         BASE_URL = 'https://www.demoblaze.com/'
-        TEST_USERNAME = 'parihar.dipanshu01@gmail.com'
-        TEST_PASSWORD = credentials('TEST_PASSWORD')
+        CI = 'true'
     }
 
     stages {
@@ -33,7 +32,12 @@ pipeline {
 
         stage('Execute Playwright Tests') {
             steps {
-                bat 'npx playwright test'
+                withCredentials([
+                    string(credentialsId: 'TEST_USERNAME', variable: 'TEST_USERNAME'),
+                    string(credentialsId: 'TEST_PASSWORD', variable: 'TEST_PASSWORD')
+                ]) {
+                    bat 'npx playwright test'
+                }
             }
 
             post {
