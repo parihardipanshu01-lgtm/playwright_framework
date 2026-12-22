@@ -2,7 +2,8 @@ pipeline {
     agent any
 
    environment {
-  BASE_URL=https://www.demoblaze.com/
+        BASE_URL = 'https://www.demoblaze.com/'
+    
    TEST_USERNAME='parihar.dipanshu01@gmail.com'
     TEST_PASSWORD = credentials('Test@123')
 }
