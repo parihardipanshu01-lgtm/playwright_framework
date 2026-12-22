@@ -74,4 +74,10 @@ test.describe('Demoblaze account', () => {
 async function ensureAccountExists(authPage, credentials) {
   const result = await authPage.signup(credentials.username, credentials.password);
   expect(['Sign up successful.', 'This user already exist.']).toContain(result);
+
+  const modal = authPage.page.locator('#signInModal');
+  if (result === 'This user already exist.') {
+    await modal.locator('.modal-footer').getByRole('button', { name: 'Close' }).click();
+  }
+  await expect(modal).toBeHidden();
 }

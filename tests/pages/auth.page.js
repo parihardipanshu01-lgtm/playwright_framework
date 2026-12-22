@@ -25,9 +25,12 @@ class AuthPage {
   async signup(username, password) {
     await this.signupModal.locator('#sign-username').fill(username);
     await this.signupModal.locator('#sign-password').fill(password);
-    return this.submitAndAcceptDialog(
+    const message = await this.submitAndAcceptDialog(
       this.signupModal.getByRole('button', { name: 'Sign up', exact: true }),
     );
+    await this.signupModal.locator('.btn-secondary').click();
+    await this.signupModal.waitFor({ state: 'hidden' });
+    return message;
   }
 
   async login(username, password, waitForSuccess = true) {

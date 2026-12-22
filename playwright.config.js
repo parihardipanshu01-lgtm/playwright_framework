@@ -1,5 +1,5 @@
 // @ts-check
-require('dotenv').config({ override: false });
+require('dotenv').config({ override: false, quiet: true });
 
 const { defineConfig, devices } = require('@playwright/test');
 

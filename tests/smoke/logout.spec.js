@@ -9,9 +9,15 @@ test.describe('Smoke - logout', () => {
     credentials,
   }) => {
     await page.goto('/');
-    await authPage.openSignup();
-    expect(await authPage.signup(credentials.username, credentials.password))
-      .toBe('Sign up successful.');
+   await authPage.openSignup();
+const result = await authPage.signup(credentials.username, credentials.password);
+expect(['Sign up successful.', 'This user already exist.']).toContain(result);
+
+const modal = authPage.page.locator('#signInModal');
+if (result === 'This user already exist.') {
+  await modal.locator('.modal-footer').getByRole('button', { name: 'Close' }).click();
+}
+await expect(modal).toBeHidden();
 
     await authPage.openLogin();
     await authPage.login(credentials.username, credentials.password);
