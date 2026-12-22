@@ -1,0 +1,37 @@
+{
+  "name": "playwright_framework",
+  "version": "1.0.0",
+  "description": "Playwright end-to-end tests for the Demoblaze demo store",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "test:chromium": "playwright test --project=chromium",
+    "test:demo-failure": "playwright test --config=playwright.demo.config.js",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "report:demo": "playwright show-report demo-playwright-report"
+  },
+  "keywords": [
+    "playwright",
+    "e2e",
+    "demoblaze"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.10"
+  },
+  "directories": {
+    "test": "tests"
+  },
+  "dependencies": {
+    "playwright": "^1.66.1",
+    "playwright-core": "^1.66.1",
+    "undici-types": "^8.9.0"
+  }
+}
