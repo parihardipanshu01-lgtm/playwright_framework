@@ -9,14 +9,8 @@ test.describe('Demoblaze account', () => {
     credentials,
   }) => {
     await page.goto('/');
-
     await authPage.openSignup();
     await ensureAccountExists(authPage, credentials);
-
-    if (await page.locator('#logout2').isVisible()) {
-      await page.locator('#logout2').click();
-      await expect(authPage.loginLink).toBeVisible();
-    }
 
     await authPage.openLogin();
     await authPage.login(credentials.username, credentials.password);
@@ -31,11 +25,9 @@ test.describe('Demoblaze account', () => {
     await page.goto('/');
     await authPage.openLogin();
 
-    const dialogPromise = page.waitForEvent('dialog');
+    const messagePromise = acceptNextDialog(page);
     await authPage.login(`missing_${Date.now()}`, 'invalid-password', false);
-    const dialog = await dialogPromise;
-    expect(dialog.message()).toBe('User does not exist.');
-    await dialog.accept();
+    expect(await messagePromise).toBe('User does not exist.');
   });
 
   test('logs out and returns to the signed-out navigation', async ({
@@ -63,21 +55,22 @@ test.describe('Demoblaze account', () => {
     await ensureAccountExists(authPage, credentials);
 
     await authPage.openLogin();
-    const dialogPromise = page.waitForEvent('dialog');
+    const messagePromise = acceptNextDialog(page);
     await authPage.login(credentials.username, 'wrong-password', false);
-    const dialog = await dialogPromise;
-    expect(dialog.message()).toBe('Wrong password.');
-    await dialog.accept();
+    expect(await messagePromise).toBe('Wrong password.');
   });
 });
 
 async function ensureAccountExists(authPage, credentials) {
   const result = await authPage.signup(credentials.username, credentials.password);
   expect(['Sign up successful.', 'This user already exist.']).toContain(result);
+  await expect(authPage.signupModal).toBeHidden();
+}
 
-  const modal = authPage.page.locator('#signInModal');
-  if (result === 'This user already exist.') {
-    await modal.locator('.modal-footer').getByRole('button', { name: 'Close' }).click();
-  }
-  await expect(modal).toBeHidden();
+function acceptNextDialog(page) {
+  return page.waitForEvent('dialog').then(async (dialog) => {
+    const message = dialog.message();
+    await dialog.accept();
+    return message;
+  });
 }

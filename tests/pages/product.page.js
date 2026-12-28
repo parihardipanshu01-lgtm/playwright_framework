@@ -8,7 +8,8 @@ class ProductPage {
   }
 
   async open(name) {
-    await this.page.getByRole('link', { name, exact: true }).click();
+       await this.page.getByRole('link', { name, exact: true }).click();
+    await this.page.waitForURL(/prod\.html/);   // add this
     await this.title.waitFor({ state: 'visible' });
   }
 

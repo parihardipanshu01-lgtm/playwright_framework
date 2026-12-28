@@ -28,7 +28,10 @@ class AuthPage {
     const message = await this.submitAndAcceptDialog(
       this.signupModal.getByRole('button', { name: 'Sign up', exact: true }),
     );
-    await this.signupModal.locator('.btn-secondary').click();
+    // On success the site closes the popup itself
+    if (message !== 'Sign up successful.') {
+      await this.signupModal.locator('.btn-secondary').click();
+    }
     await this.signupModal.waitFor({ state: 'hidden' });
     return message;
   }
@@ -44,12 +47,13 @@ class AuthPage {
   }
 
   async submitAndAcceptDialog(button) {
-    const dialogPromise = this.page.waitForEvent('dialog');
+    const messagePromise = this.page.waitForEvent('dialog').then(async (dialog) => {
+      const message = dialog.message();
+      await dialog.accept();
+      return message;
+    });
     await button.click();
-    const dialog = await dialogPromise;
-    const message = dialog.message();
-    await dialog.accept();
-    return message;
+    return messagePromise;
   }
 }
 
