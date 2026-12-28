@@ -2,6 +2,7 @@ const { test, expect } = require('./fixtures/test');
 
 test.describe('Demoblaze account', () => {
   test.describe.configure({ mode: 'serial' });
+  test.setTimeout(60_000);
 
   test('authenticates with the configured account', async ({
     page,

@@ -1,10 +1,14 @@
 // @ts-check
 require('dotenv').config({ override: false, quiet: true });
 
+const os = require('os');
+const path = require('path');
 const { defineConfig, devices } = require('@playwright/test');
 
 module.exports = defineConfig({
   testDir: './tests',
+  /* Keep local test files outside OneDrive */
+  outputDir: process.env.CI ? 'test-results' : path.join(os.tmpdir(), 'pw-results'),
   /* Run tests in files in parallel */
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */

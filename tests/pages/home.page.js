@@ -29,6 +29,7 @@ class HomePage {
     await this.page.waitForFunction(
       (previousText) => document.querySelector('#tbodyid .card')?.innerText !== previousText,
       currentFirstProduct,
+      { timeout: 20_000 },
     );
   }
 
@@ -38,6 +39,7 @@ class HomePage {
     await this.page.waitForFunction(
       (previousText) => document.querySelector('#tbodyid .card')?.innerText !== previousText,
       currentFirstProduct,
+      { timeout: 20_000 },
     );
   }
 

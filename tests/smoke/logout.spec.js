@@ -11,7 +11,7 @@ test.describe('Smoke - logout', () => {
     await page.goto('/');
     await authPage.openSignup();
     const result = await authPage.signup(credentials.username, credentials.password);
-    expect(['Sign up successful.', 'This user already exist.']).toContain(result);
+       expect(['Sign up successful.', 'This user already exist.']).toContain(result);
     await expect(authPage.signupModal).toBeHidden();
 
     await authPage.openLogin();

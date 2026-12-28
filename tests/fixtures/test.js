@@ -4,12 +4,15 @@ const { CartPage } = require('../pages/cart.page');
 const { HomePage } = require('../pages/home.page');
 const { ProductPage } = require('../pages/product.page');
 
+const generatedCredentials = {
+  username: `playwright_${Date.now()}_${Math.random().toString(36).slice(2)}@example.com`,
+  password: 'Playwright_Test_123!',
+};
+
 const test = base.extend({
   credentials: async ({}, use) => {
-    const username =
-      process.env.TEST_USERNAME ||
-      `playwright_${Date.now()}_${Math.random().toString(36).slice(2)}@example.com`;
-    const password = process.env.TEST_PASSWORD || 'Playwright_Test_123!';
+    const username = process.env.TEST_USERNAME || generatedCredentials.username;
+    const password = process.env.TEST_PASSWORD || generatedCredentials.password;
 
     await use({ username, password });
   },

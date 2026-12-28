@@ -1,3 +1,6 @@
+
+const { expect } = require('@playwright/test');
+
 class CartPage {
   constructor(page) {
     this.page = page;
@@ -15,33 +18,45 @@ class CartPage {
   async placeOrder(details) {
     await this.placeOrderButton.click();
     await this.orderModal.waitFor({ state: 'visible' });
+
     for (const [field, value] of Object.entries(details)) {
       await this.orderModal.locator(`#${field}`).fill(value);
     }
 
     await this.orderModal.getByRole('button', { name: 'Purchase' }).click();
+
     const confirmation = this.page.getByRole('heading', {
       name: 'Thank you for your purchase!',
     });
+
     await confirmation.waitFor({ state: 'visible' });
     const message = await confirmation.innerText();
+
     await this.page.getByRole('button', { name: 'OK' }).click();
+
     return message;
   }
 
   async deleteFirstItem() {
     const currentCount = await this.rows.count();
-    await this.rows.first().getByRole('link', { name: 'Delete' }).click();
-    await this.page.waitForFunction(
-      (count) => document.querySelectorAll('#tbodyid tr').length < count,
-      currentCount,
-    );
+
+    if (currentCount === 0) return;
+
+    await this.rows.first()
+      .getByRole('link', { name: 'Delete' })
+      .click();
+
+    await expect(this.rows).toHaveCount(currentCount - 1, {
+      timeout: 10000,
+    });
   }
 
   async clearCart() {
-    while (await this.rows.count()) {
+    while (await this.rows.count() > 0) {
       await this.deleteFirstItem();
     }
+
+    await expect(this.rows).toHaveCount(0);
   }
 }
 
