@@ -39,6 +39,8 @@ npm run test:chromium
 
 Copy `.env.example` to `.env` and set `BASE_URL`, `TEST_USERNAME`, and `TEST_PASSWORD` for local runs. The local `.env` file is git-ignored. Environment variables already supplied by Jenkins take precedence over values in `.env`.
 
+If `TEST_USERNAME` and `TEST_PASSWORD` are not supplied, the tests automatically use a generated demo account. For stable reuse in CI, configure optional GitHub Actions secrets named `TEST_USERNAME` and `TEST_PASSWORD`; `BASE_URL` may also be supplied and defaults to the Demoblaze demo store.
+
 ## Jenkins
 
 Run this pipeline on a Windows agent with Node.js 20 or newer. Add two **Secret text** credentials in Jenkins with IDs `TEST_USERNAME` and `TEST_PASSWORD`; the pipeline binds them only while running the tests. Do not put credentials in the `Jenkinsfile`.

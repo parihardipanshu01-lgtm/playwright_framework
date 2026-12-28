@@ -6,10 +6,10 @@ const { ProductPage } = require('../pages/product.page');
 
 const test = base.extend({
   credentials: async ({}, use) => {
-    const { TEST_USERNAME: username, TEST_PASSWORD: password } = process.env;
-    if (!username || !password) {
-      throw new Error('Set TEST_USERNAME and TEST_PASSWORD in .env or Jenkins credentials.');
-    }
+    const username =
+      process.env.TEST_USERNAME ||
+      `playwright_${Date.now()}_${Math.random().toString(36).slice(2)}@example.com`;
+    const password = process.env.TEST_PASSWORD || 'Playwright_Test_123!';
 
     await use({ username, password });
   },
